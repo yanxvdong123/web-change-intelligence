@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Change Intelligence — Know Before They Move</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <span>WebChange<span class="logo-accent">IQ</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#how-it-works">How It Works</a>
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#use-cases">Use Cases</a>
+            </div>
+            <div class="nav-cta">
+                <a href="#pricing" class="btn btn-ghost">Sign In</a>
+                <a href="#pricing" class="btn btn-primary">Start Free Trial</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-inner">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Real-time competitor monitoring
+            </div>
+            <h1 class="hero-title">
+                Your Competitors<br>Are Changing.<br>
+                <span class="hero-highlight">Do You Know?</span>
+            </h1>
+            <p class="hero-subtitle">
+                Web Change Intelligence tracks every module, every update, every difference — in real time.
+                Don't react to competitor moves. Anticipate them.
+            </p>
+            <div class="hero-actions">
+                <a href="#pricing" class="btn btn-primary btn-large">
+                    Start Free Trial
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a href="#how-it-works" class="btn btn-ghost btn-large">See How It Works</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">99.2%</div>
+                    <div class="stat-label">Detection Accuracy</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <div class="stat-value">&lt;5min</div>
+                    <div class="stat-label">Alert Latency</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <div class="stat-value">2%</div>
+                    <div class="stat-label">False Positive Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+        <div class="section-inner">
+            <div class="section-label">How It Works</div>
+            <h2 class="section-title">Three steps to competitive intelligence</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 10h20M6 16h20M6 22h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>Add URLs</h3>
+                    <p>Paste the pages you want to monitor. We'll track the full page and every individual module on it.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="2"/><path d="M16 10v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>We Detect Changes</h3>
+                    <p>Continuously crawling, comparing snapshots, measuring delta at the module level — not just page level.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 16l7 7 13-13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>You Get Alerts</h3>
+                    <p>Instant notification when something changes, with visual diff, timestamp, and change summary.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Diff Preview -->
+    <section class="diff-section">
+        <div class="section-inner">
+            <div class="diff-grid">
+                <div class="diff-card diff-before">
+                    <div class="diff-label">Before</div>
+                    <div class="diff-header">Product Price Module</div>
+                    <div class="diff-content">
+                        <div class="price-old">$299</div>
+                        <div class="price-label">Was $399</div>
+                        <div class="add-cart-btn">Add to Cart</div>
+                    </div>
+                </div>
+                <div class="diff-indicator">
+                    <div class="diff-badge">Changed</div>
+                    <div class="diff-changes">
+                        <div class="change change-red">
+                            <span class="change-icon">−</span> $399 (old price removed)
+                        </div>
+                        <div class="change change-green">
+                            <span class="change-icon">+</span> $299 (new price)
+                        </div>
+                        <div class="change change-yellow">
+                            <span class="change-icon">~</span> "Add to Cart" → "Buy Now"
+                        </div>
+                    </div>
+                </div>
+                <div class="diff-card diff-after">
+                    <div class="diff-label">After</div>
+                    <div class="diff-header">Product Price Module</div>
+                    <div class="diff-content">
+                        <div class="price-new">$299</div>
+                        <div class="add-cart-btn buy-now">Buy Now</div>
+                    </div>
+                </div>
+            </div>
+            <p class="diff-caption">Module-level visual diff: see exactly what changed, where, and by how much.</p>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+        <div class="section-inner">
+            <div class="section-label">Features</div>
+            <h2 class="section-title">Everything you need to stay ahead</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+                    </div>
+                    <h3>Module-Level Detection</h3>
+                    <p>Not just page-level changes. Drill into individual sections, modules, and components to understand exactly what shifted.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.5h4M6.5 10v4M17.5 10v4M10 17.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>Visual Diff Reports</h3>
+                    <p>Side-by-side before/after snapshots with highlighted changes. Export as PDF or share via link.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3-9 4 18 3-9h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>Change Timeline</h3>
+                    <p>Full historical audit trail of every change ever detected. Filter by date, module, or change type.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H4zM4 20h16M8 20v-4M12 20v-8M16 20v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>Digest Emails</h3>
+                    <p>Daily or weekly digest emails summarizing all changes. Never miss a competitor move, even when you're away.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M10 20l4-16M20 20l-4-16M14 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>REST API Access</h3>
+                    <p>Full REST API to query changes, manage URLs, and integrate into your own dashboards and workflows.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M18 8h1a4 4 0 010 8h-1M5 8H4a4 4 0 000 8h1M8 4h8v4H8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>Real-Time Webhooks</h3>
+                    <p>Push changes instantly to Slack, Teams, Discord, or any URL endpoint the moment they happen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="section use-cases" id="use-cases">
+        <div class="section-inner">
+            <div class="section-label">Use Cases</div>
+            <h2 class="section-title">Built for every team</h2>
+            <div class="use-cases-grid">
+                <div class="use-case">
+                    <div class="use-case-icon">🛒</div>
+                    <h3>E-commerce</h3>
+                    <p>Know when competitors change prices, launch sales, or update product listings. Adjust your pricing strategy in real time.</p>
+                </div>
+                <div class="use-case">
+                    <div class="use-case-icon">💼</div>
+                    <h3>Recruitment</h3>
+                    <p>Know when target companies post new jobs. Stay ahead in talent acquisition by monitoring career pages.</p>
+                </div>
+                <div class="use-case">
+                    <div class="use-case-icon">📣</div>
+                    <h3>Brand Monitoring</h3>
+                    <p>Track pricing changes, product launches, and promotional banners across competitor sites automatically.</p>
+                </div>
+                <div class="use-case">
+                    <div class="use-case-icon">🤝</div>
+                    <h3>BD Intelligence</h3>
+                    <p>Monitor partner and vendor sites for structural changes, new service announcements, or pricing updates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section pricing" id="pricing">
+        <div class="section-inner">
+            <div class="section-label">Pricing</div>
+            <h2 class="section-title">Start free. Scale as you grow.</h2>
+            <p class="section-subtitle">14-day free trial on all plans. No credit card required.</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-tier">Starter</div>
+                    <div class="pricing-price">
+                        <span class="currency">$</span>19
+                        <span class="period">/mo</span>
+                    </div>
+                    <p class="pricing-desc">For individuals and small teams getting started with competitor monitoring.</p>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> 5 URLs monitored</li>
+                        <li><span class="check">✓</span> Daily checks</li>
+                        <li><span class="check">✓</span> Email alerts</li>
+                        <li><span class="check">✓</span> 30-day change history</li>
+                        <li class="dim">— API access</li>
+                        <li class="dim">— Webhooks</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Start Free Trial</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="pricing-tier">Pro</div>
+                    <div class="pricing-price">
+                        <span class="currency">$</span>49
+                        <span class="period">/mo</span>
+                    </div>
+                    <p class="pricing-desc">For growing teams that need real-time insights and deeper integration.</p>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> 20 URLs monitored</li>
+                        <li><span class="check">✓</span> Hourly checks</li>
+                        <li><span class="check">✓</span> Diff summaries + visual reports</li>
+                        <li><span class="check">✓</span> API access</li>
+                        <li><span class="check">✓</span> 90-day change history</li>
+                        <li class="dim">— Webhooks</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Start Free Trial</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-tier">Business</div>
+                    <div class="pricing-price">
+                        <span class="currency">$</span>149
+                        <span class="period">/mo</span>
+                    </div>
+                    <p class="pricing-desc">For organizations that need enterprise-grade scale and reliability.</p>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> 100 URLs monitored</li>
+                        <li><span class="check">✓</span> Real-time monitoring</li>
+                        <li><span class="check">✓</span> Webhooks (Slack, Teams, custom)</li>
+                        <li><span class="check">✓</span> Team access (up to 10 users)</li>
+                        <li><span class="check">✓</span> Unlimited history</li>
+                        <li><span class="check">✓</span> SLA guarantee</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Start Free Trial</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section">
+        <div class="section-inner">
+            <h2>Ready to outsmart your competition?</h2>
+            <p>Join teams who know what's changing before it happens.</p>
+            <div class="cta-actions">
+                <a href="#pricing" class="btn btn-primary btn-large">Start Free Trial — 14 Days</a>
+                <a href="#how-it-works" class="btn btn-ghost btn-large">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-icon">◈</span>
+                    <span>WebChange<span class="logo-accent">IQ</span></span>
+                </div>
+                <p>Know exactly when your competitors change.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#">API Docs</a>
+                    <a href="#">Changelog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Security</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 WebChangeIQ. All rights reserved. Powered by XCrawl.</p>
+        </div>
+    </footer>
+</body>
+</html>
