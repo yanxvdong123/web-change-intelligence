@@ -11,6 +11,11 @@ const fs = require('fs');
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(express.static(__dirname));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // ─── Config ─────────────────────────────────────────────────────────────────────
 const PORT = process.env.PORT || 3000;
@@ -98,10 +103,15 @@ async function initDb() {
   const existing = db.exec('SELECT id FROM users WHERE id = 1');
   if (existing.length === 0) {
     db.run('INSERT INTO users (id, email, plan) VALUES (1, ?, ?)', ['demo@example.com', 'starter']);
+    saveDb();
   }
 
-  console.log('[DB] Initialized sql.js (in-memory)');
+  console.log('[DB] Initialized sql.js with disk persistence at', DB_PATH);
 }
+
+// ─── Save DB on shutdown ───────────────────────────────────────────────────────
+process.on('SIGTERM', () => { saveDb(); process.exit(0); });
+process.on('SIGINT',  () => { saveDb(); process.exit(0); });
 
 function saveDb() {
   if (!db) return;
