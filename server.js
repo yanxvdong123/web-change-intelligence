@@ -99,6 +99,25 @@ async function initDb() {
       FOREIGN KEY (snapshot_new) REFERENCES snapshots(id)
     )
   `);
+  db.run(`
+    CREATE TABLE IF NOT EXISTS leads (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT NOT NULL,
+      plan TEXT,
+      source TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+  db.run(`
+    CREATE TABLE IF NOT EXISTS events (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      type TEXT,
+      path TEXT,
+      ref TEXT,
+      ua TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
 
   const existing = db.exec('SELECT id FROM users WHERE id = 1');
   if (existing.length === 0) {
@@ -231,6 +250,47 @@ async function sendChangeAlert(urlRecord, diffSummary) {
 
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+// ─── Lead capture + lightweight analytics ────────────────────────────
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'wci-admin-2026';
+
+app.post('/api/leads', (req, res) => {
+  const { email, plan, source } = req.body || {};
+  if (!email || !/.+@.+\..+/.test(email)) return res.status(400).json({ error: 'valid email required' });
+  try {
+    db.run('INSERT INTO leads (email, plan, source) VALUES (?, ?, ?)', [email, plan || 'trial', source || 'landing']);
+    saveDb();
+    res.status(201).json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/track', (req, res) => {
+  const { type, path: p, ref } = req.body || {};
+  try {
+    db.run('INSERT INTO events (type, path, ref, ua) VALUES (?, ?, ?, ?)', [
+      (type || 'pageview').slice(0, 40), (p || '/').slice(0, 200), (ref || '').slice(0, 200),
+      (req.headers['user-agent'] || '').slice(0, 200)
+    ]);
+    saveDb();
+    res.json({ ok: true });
+  } catch (err) {
+    res.json({ ok: false });
+  }
+});
+
+app.get('/api/admin/stats', (req, res) => {
+  if (req.query.token !== ADMIN_TOKEN) return res.status(401).json({ error: 'unauthorized' });
+  try {
+    const leads = rowsToObjects(db.exec('SELECT * FROM leads ORDER BY created_at DESC'));
+    const totalViews = rowsToObjects(db.exec("SELECT COUNT(*) AS n FROM events WHERE type='pageview'"))[0]?.n || 0;
+    const clicks = rowsToObjects(db.exec("SELECT COUNT(*) AS n FROM events WHERE type='cta_click'"))[0]?.n || 0;
+    res.json({ totalLeads: leads.length, totalPageviews: totalViews, ctaClicks: clicks, leads });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 app.post('/api/urls', (req, res) => {

@@ -342,5 +342,52 @@
             <p>© 2026 WebChangeIQ. All rights reserved. Powered by XCrawl.</p>
         </div>
     </footer>
+
+    <!-- Lead capture modal -->
+    <div id="leadModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(8,10,20,.78);align-items:center;justify-content:center;">
+      <div style="background:#11141f;border:1px solid #2a2f45;border-radius:16px;max-width:420px;width:90%;padding:32px;box-shadow:0 24px 60px rgba(0,0,0,.5);">
+        <h3 style="margin:0 0 8px;font-size:22px;color:#fff;">Start your 14-day free trial</h3>
+        <p style="margin:0 0 20px;color:#9aa3bf;font-size:14px;">Drop your email and we'll send your trial access link. No credit card.</p>
+        <form id="leadForm">
+          <input id="leadEmail" type="email" required placeholder="you@company.com"
+            style="width:100%;box-sizing:border-box;padding:13px 14px;border-radius:10px;border:1px solid #2a2f45;background:#0c0e17;color:#fff;font-size:15px;margin-bottom:14px;" />
+          <button type="submit"
+            style="width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-size:15px;font-weight:600;cursor:pointer;">Get my trial link</button>
+        </form>
+        <p id="leadMsg" style="margin:14px 0 0;font-size:13px;color:#34d399;text-align:center;"></p>
+        <button onclick="closeLead()" style="position:absolute;" hidden></button>
+        <p style="text-align:center;margin:16px 0 0;"><a href="#" onclick="closeLead();return false;" style="color:#6b7280;font-size:13px;">Maybe later</a></p>
+      </div>
+    </div>
+
+    <script>
+      // lightweight first-party analytics
+      function track(type, extra){
+        try{ fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({type:type,path:location.pathname,ref:document.referrer})}); }catch(e){}
+      }
+      track('pageview');
+      function openLead(){ document.getElementById('leadModal').style.display='flex'; track('cta_click'); }
+      function closeLead(){ document.getElementById('leadModal').style.display='none'; }
+      // wire every trial/signin CTA to the modal
+      document.querySelectorAll('a.btn').forEach(function(a){
+        var t=(a.textContent||'').toLowerCase();
+        if(t.indexOf('trial')>-1||t.indexOf('sign in')>-1||t.indexOf('get started')>-1){
+          a.addEventListener('click',function(e){e.preventDefault();openLead();});
+        }
+      });
+      document.getElementById('leadForm').addEventListener('submit',function(e){
+        e.preventDefault();
+        var email=document.getElementById('leadEmail').value;
+        fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({email:email,plan:'trial',source:'landing'})})
+          .then(function(r){return r.json();})
+          .then(function(){ document.getElementById('leadMsg').textContent='Thanks! Check your inbox shortly.';
+            document.getElementById('leadForm').reset();
+            setTimeout(closeLead,1800); })
+          .catch(function(){ document.getElementById('leadMsg').style.color='#f87171';
+            document.getElementById('leadMsg').textContent='Something went wrong, try again.'; });
+      });
+    </script>
 </body>
 </html>
